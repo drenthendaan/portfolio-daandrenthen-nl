@@ -37,7 +37,7 @@ export default function Overzicht({ sporen, items, voortgang, geladen, kiesSpoor
                         {v.trede.mist.length ? <span className="sb-skill-eis"> · {mistLabel(v.trede)}</span> : null}
                       </>
                     ) : (
-                      <span className="sb-zacht">Alles op de hoofdlijn gehaald</span>
+                      <span className="sb-zacht">Klaar</span>
                     )}
                   </span>
                   <span className="sb-pijltje" aria-hidden="true">

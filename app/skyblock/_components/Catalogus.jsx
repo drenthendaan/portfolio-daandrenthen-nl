@@ -173,7 +173,7 @@ export default function Catalogus({ data, beginSpoor = "", items, slotNaam, voor
           })}
         </ul>
       ) : (
-        <p className="sb-geen">Niets gevonden. Probeer een kortere zoekterm of wis de filters.</p>
+        <p className="sb-geen">Niets gevonden.</p>
       )}
 
       {resultaat.length > aantal ? (

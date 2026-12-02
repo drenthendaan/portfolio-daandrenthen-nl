@@ -47,7 +47,7 @@ export function useOphalen(wijzig) {
           soort: skillsDicht ? "let-op" : "ok",
           tekst: `Profiel ${data.profiel.naam} · bijgewerkt ${tijd}`,
           let: skillsDicht ? `Let op: ${ONTBREEKT_TEKST.skills}.` : null,
-          zelf: zelf.length ? `Niet op te halen, dus zelf invullen: ${zelf.join(", ")}.` : null,
+          zelf: zelf.length ? `Zelf invullen: ${zelf.join(", ")}` : null,
         });
       } catch {
         zetMelding({ soort: "fout", tekst: "Geen verbinding; je ingevulde levels blijven staan." });
@@ -176,7 +176,6 @@ export default function Voortgang({ voortgang: v, wijzig, ophalen }) {
             </fieldset>
           </div>
           <p className="sb-profiel-noot">
-            Bewaard in deze browser.{" "}
             <button type="button" className="sb-tekstknop" onClick={() => wijzig(legeVoortgang())}>
               Alles op 0
             </button>

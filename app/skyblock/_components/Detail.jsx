@@ -23,16 +23,6 @@ function laadDetails(spoor) {
   return cache.get(spoor);
 }
 
-const FASE_NAAM = {
-  STARTER: "Starter",
-  AMATEUR: "Amateur",
-  SKILLED: "Skilled",
-  INTERMEDIATE: "Intermediate",
-  EXPERT: "Expert",
-  PROFESSIONAL: "Professional",
-  MASTER: "Master",
-};
-
 const naamZonderCoins = (n) => (n === "SKYBLOCK_COIN" ? "Coins" : n);
 
 /** Volledig upgradepad door een item heen: eerst terug naar de basis, dan vooruit. */
@@ -140,7 +130,7 @@ export default function Detail({ item, items, voortgang, geladen, sluit, openIte
                 })}
               </ul>
             ) : (
-              <p className="sb-zacht">Geen eis in de data: bruikbaar zodra je het hebt.</p>
+              <p className="sb-zacht">Geen</p>
             )}
           </section>
 
@@ -263,12 +253,6 @@ export default function Detail({ item, items, voortgang, geladen, sluit, openIte
           ) : null}
 
           <footer className="sb-detail-voet">
-            {item.fase ? (
-              <p className="sb-zacht">
-                {details?.faseBron ? "Fase" : "Museum-fase"}: {FASE_NAAM[item.fase]}
-                {details?.faseBron === "eis" ? " (afgeleid van de eisen)" : details?.faseBron === "pad" ? " (afgeleid van het upgradepad)" : ""}
-              </p>
-            ) : null}
             {details?.wiki ? (
               <a href={wikiUrl(details.wiki)} target="_blank" rel="noopener noreferrer">
                 Op de wiki

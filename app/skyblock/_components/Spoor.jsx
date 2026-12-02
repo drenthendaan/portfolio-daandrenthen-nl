@@ -50,7 +50,6 @@ export default function Spoor({ spoor, items, voortgang, geladen, openItem, teru
       </button>
       <h2 className="sb-spoor-titel">{spoor.naam}</h2>
       <p className="sb-spoor-levels">{relevanteLevels(spoor.id, voortgang)}</p>
-      <p className="sb-intro">{spoor.intro}</p>
 
       {!geladen ? <p className="sb-zacht">Laden…</p> : null}
       <div className="sb-ladders">
