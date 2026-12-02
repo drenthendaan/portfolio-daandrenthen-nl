@@ -1,0 +1,1226 @@
+/* SkyBlock gear-gids. Alles valt onder .sb, zodat de rest van de site er geen last van heeft.
+   Basis is het portfolio: Manrope, inkt #3a383e, accent #5a7690. Rarity-kleuren uit de game
+   alleen als klein accent (markering, streep bovenin het detailpaneel). */
+
+body:has(.sb),
+.sb {
+  --grond: #f5f5f4;
+  --vlak: #ffffff;
+  --vlak-2: #efeeec;
+  --inkt: #2f2e33;
+  --inkt-2: #4a4850;
+  --zacht: #6c6a72;
+  --lijn: #e1dfe2;
+  --lijn-sterk: #cfcdd2;
+  --accent: #5a7690;
+  --accent-donker: #435a70;
+  --accent-vlak: #e6ecf1;
+  --ok: #2f7a52;
+  --nee: #a3432f;
+  --let-op: #8a6a1d;
+  --schaduw: 0 1px 2px rgba(30, 28, 34, 0.04), 0 8px 24px rgba(30, 28, 34, 0.08);
+  --rarity-meng: 62%;
+
+  background: var(--grond);
+  color: var(--inkt);
+  color-scheme: light;
+  overflow-x: clip;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:has(.sb),
+  .sb {
+    --grond: #1b1a1e;
+    --vlak: #232227;
+    --vlak-2: #2a292f;
+    --inkt: #ecebee;
+    --inkt-2: #cfcdd3;
+    --zacht: #a19fa8;
+    --lijn: #33313a;
+    --lijn-sterk: #45434c;
+    --accent: #91aecb;
+    --accent-donker: #b4c9de;
+    --accent-vlak: #26303a;
+    --ok: #6cc596;
+    --nee: #e48a75;
+    --let-op: #d9b866;
+    --schaduw: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.45);
+    --rarity-meng: 100%;
+    color-scheme: dark;
+  }
+}
+
+.sb {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sb *,
+.sb *::before,
+.sb *::after {
+  box-sizing: border-box;
+}
+
+/* Portfolio-stijlen (fonts.scss) zetten p op line-height 1 en koppen op extra letterafstand */
+.sb p,
+.sb h1,
+.sb h2,
+.sb h3,
+.sb h4 {
+  margin: 0;
+  letter-spacing: normal;
+  line-height: inherit;
+  font-size: inherit;
+}
+
+.sb ul,
+.sb ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sb a {
+  color: var(--accent-donker);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.sb button,
+.sb input,
+.sb select {
+  font: inherit;
+  color: inherit;
+}
+
+.sb :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sb code {
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  font-size: 0.9em;
+}
+
+.sb .sb-verborgen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sb .sb-zacht {
+  color: var(--zacht);
+}
+
+/* Rarity-kleuren uit de game (§f, §a, §9, §5, §6, §d, §b, §c) */
+.sb [data-rarity] {
+  --r: #ffffff;
+}
+.sb [data-rarity="UNCOMMON"] {
+  --r: #55ff55;
+}
+.sb [data-rarity="RARE"] {
+  --r: #5555ff;
+}
+.sb [data-rarity="EPIC"] {
+  --r: #aa00aa;
+}
+.sb [data-rarity="LEGENDARY"] {
+  --r: #ffaa00;
+}
+.sb [data-rarity="MYTHIC"] {
+  --r: #ff55ff;
+}
+.sb [data-rarity="DIVINE"] {
+  --r: #55ffff;
+}
+.sb [data-rarity="SPECIAL"],
+.sb [data-rarity="VERY_SPECIAL"] {
+  --r: #ff5555;
+}
+/* Op een lichte achtergrond donkerder voor leesbaarheid; in het donker de echte kleur */
+.sb [data-rarity] {
+  --r-tekst: color-mix(in oklab, var(--r) var(--rarity-meng), #1d1b20);
+}
+.sb [data-rarity="COMMON"] {
+  --r-tekst: var(--zacht);
+}
+
+/* ---------- Pagina: één rustige kolom ---------- */
+
+.sb-pagina {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px) 16px 64px;
+}
+
+.sb-kop {
+  margin-bottom: 28px;
+}
+
+.sb-kruimel {
+  margin-bottom: 18px;
+  color: var(--zacht);
+  font-size: 13px;
+}
+
+.sb .sb-kruimel a {
+  color: var(--zacht);
+  text-decoration: none;
+}
+
+.sb .sb-kruimel a:hover {
+  color: var(--inkt);
+}
+
+.sb .sb-kop h1 {
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.sb-lede {
+  margin-top: 10px;
+  color: var(--zacht);
+  font-size: 15px;
+}
+
+.sb .sb-tekstknop {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-donker);
+  font-weight: 600;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.sb .sb-tekstknop:hover {
+  text-decoration-color: currentColor;
+}
+
+.sb .sb-tekstknop:disabled {
+  color: var(--zacht);
+  cursor: default;
+  text-decoration: none;
+}
+
+/* ---------- Profielregel ---------- */
+
+.sb-profiel {
+  margin-bottom: 36px;
+  border-top: 1px solid var(--lijn);
+  border-bottom: 1px solid var(--lijn);
+}
+
+.sb-profiel-regel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.sb-profiel-acties {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.sb-profiel-paneel {
+  padding: 4px 0 18px;
+  animation: sb-in 0.2s ease-out both;
+}
+
+.sb .sb-profiel-noot {
+  margin: 6px 0 10px;
+  color: var(--zacht);
+  font-size: 13px;
+}
+
+.sb-voortgang-velden {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  column-gap: 32px;
+}
+
+.sb-voortgang-velden fieldset {
+  margin: 0;
+  padding: 10px 0 4px;
+  border: 0;
+  min-width: 0;
+}
+
+.sb-voortgang-velden legend {
+  display: block;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 0;
+  color: var(--zacht);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sb-veld {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  font-size: 14px;
+}
+
+.sb-veld-profiel {
+  max-width: 13rem;
+}
+
+.sb-veld input,
+.sb-veld select {
+  height: 30px;
+  border: 1px solid var(--lijn);
+  border-radius: 6px;
+  background: var(--vlak);
+  font-size: 14px;
+}
+
+.sb-veld input {
+  width: 4rem;
+  padding: 0 8px;
+  text-align: right;
+}
+
+.sb-veld select {
+  max-width: 8.5rem;
+  padding: 0 6px;
+}
+
+.sb-paneel {
+  animation: sb-in 0.22s ease-out both;
+}
+
+@keyframes sb-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Overzicht ---------- */
+
+.sb-skills {
+  border-top: 1px solid var(--lijn);
+}
+
+.sb-skill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  width: 100%;
+  padding: 16px 4px 16px 0;
+  border: 0;
+  border-bottom: 1px solid var(--lijn);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sb-skill-kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+
+.sb-skill-naam {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.sb-skill-level {
+  color: var(--zacht);
+  font-size: 13px;
+}
+
+.sb-skill-volgende {
+  grid-column: 1;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.sb-skill-item {
+  font-weight: 600;
+}
+
+.sb-skill-eis {
+  color: var(--nee);
+  font-size: 13px;
+}
+
+.sb-pijltje {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--zacht);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.sb-skill:hover .sb-pijltje {
+  color: var(--inkt);
+  transform: translateX(3px);
+}
+
+.sb-skill:hover .sb-skill-naam {
+  color: var(--accent-donker);
+}
+
+.sb .sb-meer-links {
+  margin-top: 20px;
+  color: var(--zacht);
+  font-size: 14px;
+}
+
+/* ---------- Skillpagina ---------- */
+
+.sb .sb-terug {
+  margin-bottom: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--zacht);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sb .sb-terug:hover {
+  color: var(--inkt);
+}
+
+.sb .sb-spoor-titel {
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.sb .sb-spoor-levels {
+  margin-top: 4px;
+  color: var(--accent-donker);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sb .sb-intro {
+  max-width: 40rem;
+  margin-top: 10px;
+  color: var(--zacht);
+  font-size: 14px;
+}
+
+.sb-ladders {
+  display: grid;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.sb .sb-ladder h3 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--lijn);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.sb-trede {
+  display: grid;
+  grid-template-columns: 5.5rem 10px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--lijn);
+  font-size: 15px;
+}
+
+.sb-trede-staat {
+  color: var(--zacht);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sb-trede-punt {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--r);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+  transform: translateY(-1px);
+}
+
+.sb-trede-eis {
+  color: var(--zacht);
+  font-size: 13px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sb-trede[data-staat="nu"] .sb-trede-staat {
+  color: var(--ok);
+}
+
+.sb-trede[data-staat="nu"] .sb-naam {
+  font-weight: 700;
+}
+
+.sb-trede[data-staat="volgende"] .sb-trede-staat {
+  color: var(--accent-donker);
+}
+
+.sb-trede[data-staat="volgende"] .sb-naam {
+  font-weight: 700;
+}
+
+.sb-trede[data-staat="volgende"] .sb-trede-eis {
+  color: var(--nee);
+  font-weight: 600;
+}
+
+.sb-trede[data-staat="volgende"] .sb-trede-eis[data-kan] {
+  color: var(--ok);
+}
+
+.sb-trede[data-staat="later"] .sb-naam,
+.sb-trede[data-staat="later"] .sb-trede-punt {
+  opacity: 0.55;
+}
+
+.sb-trede[data-staat="gehad"] .sb-naam {
+  color: var(--zacht);
+}
+
+.sb .sb-naam {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--inkt);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.sb .sb-naam:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--r-tekst);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.sb .sb-inklap {
+  padding: 8px 0 0 calc(5.5rem + 20px);
+  border: 0;
+  background: none;
+  color: var(--zacht);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sb .sb-inklap:hover {
+  color: var(--inkt);
+}
+
+/* Equipment: vier kleine ladders naast elkaar */
+.sb .sb-equipment > h3 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--lijn);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.sb-equipment-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 18px 28px;
+  margin-top: 12px;
+}
+
+.sb .sb-ladder[data-klein] h3 {
+  padding-bottom: 4px;
+  color: var(--zacht);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sb-ladder[data-klein] .sb-trede {
+  grid-template-columns: 4.6rem 10px minmax(0, 1fr) auto;
+  padding: 7px 0;
+  font-size: 14px;
+}
+
+.sb-ladder[data-klein] .sb-inklap {
+  padding-left: calc(4.6rem + 20px);
+}
+
+/* Pets: naam en rol */
+.sb-pet {
+  display: grid;
+  grid-template-columns: 10px minmax(8rem, 12rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--lijn);
+  font-size: 15px;
+}
+
+.sb-pet .sb-naam {
+  font-weight: 600;
+}
+
+.sb-pet-rol {
+  color: var(--zacht);
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  .sb-trede,
+  .sb-ladder[data-klein] .sb-trede {
+    grid-template-columns: 10px minmax(0, 1fr);
+    gap: 2px 10px;
+  }
+  .sb-pet {
+    grid-template-columns: 10px minmax(0, 1fr);
+    gap: 2px 10px;
+  }
+  .sb-pet-rol {
+    grid-column: 2;
+  }
+  .sb-ladder[data-klein] .sb-inklap {
+    padding-left: 20px;
+  }
+  .sb-trede-staat {
+    grid-column: 1 / -1;
+  }
+  .sb-trede-staat:empty {
+    display: none;
+  }
+  .sb-trede-eis {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
+  }
+  .sb .sb-inklap {
+    padding-left: 20px;
+  }
+}
+
+/* Itemknop */
+
+.sb-item {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px 10px 5px 8px;
+  border: 1px solid var(--lijn);
+  border-radius: 6px;
+  background: var(--vlak);
+  color: var(--inkt);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+button.sb-item:hover {
+  border-color: var(--lijn-sterk);
+  background: var(--vlak-2);
+}
+
+button.sb-item:active {
+  transform: translateY(1px);
+}
+
+.sb-markering {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: var(--r);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.sb-item-tekst {
+  display: grid;
+  min-width: 0;
+}
+
+.sb-item-naam {
+  overflow-wrap: anywhere;
+}
+
+.sb-item-kern {
+  color: var(--zacht);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Status pas tonen als de voortgang geladen is */
+.sb-item[data-status="nee"] {
+  border-style: dashed;
+  background: transparent;
+  color: var(--zacht);
+}
+
+.sb-item[data-status="nee"] .sb-markering {
+  opacity: 0.45;
+}
+
+.sb-item[data-status="ja"]::after,
+.sb-item[data-status="controleer"]::after {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sb-item[data-status="ja"]::after {
+  content: "✓";
+  color: var(--ok);
+}
+
+.sb-item[data-status="controleer"]::after {
+  content: "?";
+  color: var(--let-op);
+}
+
+.sb-item[data-accent] {
+  border-color: var(--accent);
+  border-style: solid;
+  background: var(--accent-vlak);
+  color: var(--inkt);
+}
+
+/* ---------- Catalogus ---------- */
+
+.sb-filters {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sb-zoek input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--lijn-sterk);
+  border-radius: 8px;
+  background: var(--vlak);
+  font-size: 15px;
+}
+
+.sb-zoek input::placeholder {
+  color: var(--zacht);
+}
+
+.sb-filterrij {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 10px;
+}
+
+.sb-filterrij label {
+  display: grid;
+  gap: 3px;
+  color: var(--zacht);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sb-filterrij select {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--lijn);
+  border-radius: 6px;
+  background: var(--vlak);
+  color: var(--inkt);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sb-resultaatkop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--lijn);
+  color: var(--zacht);
+  font-size: 13px;
+}
+
+.sb-rij {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--lijn);
+  font-size: 13px;
+}
+
+.sb-rij .sb-item {
+  justify-self: start;
+}
+
+.sb-rij-soort,
+.sb-rij-spoor {
+  padding-top: 6px;
+  color: var(--zacht);
+}
+
+.sb-rij-eisen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding-top: 6px;
+}
+
+.sb-rij-eisen .sb-leeg {
+  padding-top: 0;
+}
+
+.sb-eis {
+  color: var(--inkt-2);
+  white-space: nowrap;
+}
+
+.sb-eis[data-ok="true"] {
+  color: var(--ok);
+}
+
+.sb-eis[data-ok="false"] {
+  color: var(--nee);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .sb-rij {
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+  }
+  .sb-rij .sb-item {
+    grid-column: 1 / -1;
+  }
+  .sb-rij-soort,
+  .sb-rij-spoor,
+  .sb-rij-eisen {
+    padding-top: 2px;
+  }
+  .sb-rij-spoor {
+    text-align: right;
+  }
+  .sb-rij-eisen {
+    grid-column: 1 / -1;
+  }
+}
+
+.sb-geen {
+  padding: 32px 0;
+  color: var(--zacht);
+}
+
+.sb .sb-knop {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 18px;
+  padding: 0 16px;
+  border: 1px solid var(--lijn-sterk);
+  border-radius: 8px;
+  background: var(--vlak);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sb .sb-knop:hover {
+  border-color: var(--inkt-2);
+}
+
+/* ---------- Detailpaneel ---------- */
+
+.sb-detail {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(34rem, 100vw);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--lijn);
+  background: var(--vlak);
+  color: var(--inkt);
+  box-shadow: var(--schaduw);
+}
+
+.sb-detail[open] {
+  animation: sb-schuif 0.22s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.sb-detail::backdrop {
+  background: rgba(20, 19, 24, 0.32);
+  animation: sb-vervaag 0.22s ease;
+}
+
+@keyframes sb-schuif {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+@keyframes sb-vervaag {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .sb-detail {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 88dvh;
+    border-left: 0;
+    border-top: 1px solid var(--lijn);
+    border-radius: 14px 14px 0 0;
+  }
+  @keyframes sb-schuif {
+    from {
+      transform: translateY(32px);
+      opacity: 0;
+    }
+  }
+}
+
+.sb-detail-inhoud {
+  height: 100%;
+  max-height: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 24px 32px;
+  border-top: 4px solid var(--r);
+}
+
+@media (max-width: 640px) {
+  .sb-detail-inhoud {
+    max-height: 88dvh;
+    padding: 0 16px 28px;
+    border-radius: 14px 14px 0 0;
+  }
+}
+
+.sb-detail-kop {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 -24px;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--lijn);
+  background: var(--vlak);
+}
+
+@media (max-width: 640px) {
+  .sb-detail-kop {
+    margin: 0 -16px;
+    padding: 16px 16px 12px;
+  }
+}
+
+.sb-detail-soort {
+  color: var(--zacht);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sb-rarity {
+  color: var(--r-tekst);
+  font-weight: 700;
+}
+
+.sb .sb-detail-kop h2 {
+  margin-top: 2px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.sb-sluit {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--lijn);
+  border-radius: 8px;
+  background: var(--vlak);
+  cursor: pointer;
+}
+
+.sb-sluit:hover {
+  background: var(--vlak-2);
+}
+
+.sb-sluit svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sb-detail-inhoud section {
+  padding: 18px 0 0;
+}
+
+.sb .sb-detail-inhoud h3 {
+  margin-bottom: 6px;
+  color: var(--zacht);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sb-detail-inhoud section > p {
+  color: var(--inkt-2);
+}
+
+.sb-laden {
+  padding-top: 18px;
+}
+
+.sb .sb-notitie {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  color: var(--inkt);
+}
+
+.sb-eisenlijst li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--lijn);
+  font-size: 14px;
+}
+
+.sb-eis-teken {
+  color: var(--zacht);
+  font-size: 12px;
+  font-weight: 700;
+  padding-top: 1px;
+}
+
+.sb-eisenlijst li[data-ok="true"] .sb-eis-teken {
+  color: var(--ok);
+}
+
+.sb-eisenlijst li[data-ok="false"] .sb-eis-teken {
+  color: var(--nee);
+}
+
+.sb-eisenlijst .sb-zacht {
+  font-size: 13px;
+}
+
+.sb-keten-detail .sb-item-huidig {
+  border-color: var(--inkt-2);
+  cursor: default;
+}
+
+.sb .sb-vertakking {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--zacht);
+  font-size: 13px;
+}
+
+.sb-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  column-gap: 24px;
+  margin: 0;
+}
+
+.sb-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--lijn);
+  font-size: 14px;
+}
+
+.sb-stats dt {
+  color: var(--inkt-2);
+}
+
+.sb-stats dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.sb-stats dd[data-negatief] {
+  color: var(--nee);
+}
+
+.sb-ingame {
+  display: grid;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--vlak-2);
+  font-size: 14px;
+}
+
+.sb .sb-ingame-naam {
+  font-weight: 700;
+}
+
+.sb-ingame p:not(.sb-ingame-naam) {
+  color: var(--inkt-2);
+}
+
+.sb-stukken li {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--lijn);
+  font-size: 14px;
+}
+
+.sb-bronnen {
+  margin: 0;
+}
+
+.sb-bronnen div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--lijn);
+  font-size: 14px;
+}
+
+.sb-bronnen dt {
+  color: var(--zacht);
+  font-size: 12px;
+  font-weight: 700;
+  padding-top: 2px;
+}
+
+.sb-bronnen dd {
+  margin: 0;
+  color: var(--inkt-2);
+  overflow-wrap: anywhere;
+}
+
+.sb-detail-voet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 22px;
+  font-size: 13px;
+}
+
+.sb-detail-voet a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.sb-detail-voet svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* ---------- Voet ---------- */
+
+.sb-voet {
+  max-width: 46rem;
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lijn);
+  color: var(--zacht);
+  font-size: 13px;
+}
+
+.sb .sb-voet h2 {
+  margin-bottom: 8px;
+  color: var(--inkt);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sb-voet ul {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.sb-voet p + p {
+  margin-top: 8px;
+}
+
+/* ---------- Minder beweging ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-paneel,
+  .sb-detail[open],
+  .sb-detail::backdrop {
+    animation: none;
+  }
+  .sb * {
+    transition: none !important;
+  }
+}

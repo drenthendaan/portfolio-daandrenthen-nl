@@ -1,0 +1,21 @@
+{
+  // Alleen voor `npm run typecheck`: controleert de JavaScript van de SkyBlock-gids met TypeScript
+  // (checkJs), zonder het project om te zetten. Next.js zelf blijft jsconfig.json gebruiken.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": { "@/*": ["./*"] }
+  },
+  "include": ["app/skyblock/**/*", "app/api/skyblock/**/*", "lib/skyblock/**/*", "scripts/skyblock/*.mjs"]
+}

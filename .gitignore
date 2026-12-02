@@ -34,3 +34,6 @@ next-env.d.ts
 
 # Pokémon-koppelscript
 /scripts/pokemon/.cache/
+
+# SkyBlock-gids: NEU-REPO-clone, Hypixel- en wiki-cache (alleen nodig voor npm run skyblock:data)
+/scripts/skyblock/.cache/

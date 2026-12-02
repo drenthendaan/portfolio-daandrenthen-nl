@@ -23,6 +23,9 @@ const nextConfig = {
       // Creative-tooltjes zijn alleen via de link te vinden
       { source: '/creative', headers: noindex },
       { source: '/creative/:pad*', headers: noindex },
+      // De SkyBlock-gids is een zijproject, alleen via de link
+      { source: '/skyblock', headers: noindex },
+      { source: '/skyblock/:pad*', headers: noindex },
       // Service worker voor pushmeldingen: mag heel /pokemon aansturen en wordt altijd vers opgehaald
       {
         source: '/pokemon-app/sw.js',
