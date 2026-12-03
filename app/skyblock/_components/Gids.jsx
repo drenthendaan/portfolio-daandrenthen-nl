@@ -7,6 +7,8 @@ import Overzicht from "./Overzicht";
 import Spoor from "./Spoor";
 import Catalogus from "./Catalogus";
 import Detail from "./Detail";
+import FairySouls, { bewaarGevonden, leesGevonden } from "./FairySouls";
+import { useSync } from "./sync";
 
 const OPSLAG = "skyblock-gids:voortgang:v1";
 
@@ -14,21 +16,25 @@ const OPSLAG = "skyblock-gids:voortgang:v1";
 function leesHash(sporen) {
   const hash = decodeURIComponent(location.hash.slice(1));
   if (hash === "alles" || hash.startsWith("alles/")) return { weergave: "alles", filter: hash.split("/")[1] || "" };
+  if (hash === "fairy-souls") return { weergave: "fairy-souls", filter: "" };
   if (sporen.some((s) => s.id === hash)) return { weergave: hash, filter: "" };
   return { weergave: "overzicht", filter: "" };
 }
 
 /**
- * @param {{ data: { sporen: any[], slots: { id: string, naam: string }[], items: any[] } }} props
+ * @param {{ data: { sporen: any[], slots: { id: string, naam: string }[], items: any[] }, fairyTotaal: number, fairyEilanden: { id: string, aantal: number }[] }} props
  */
-export default function Gids({ data }) {
+export default function Gids({ data, fairyTotaal, fairyEilanden }) {
   const items = useMemo(() => new Map(data.items.map((i) => [i.id, i])), [data]);
   const slotNaam = useMemo(() => Object.fromEntries(data.slots.map((s) => [s.id, s.naam])), [data]);
   const [voortgang, zetVoortgang] = useState(legeVoortgang);
   const [geladen, zetGeladen] = useState(false);
   const [weergave, zetWeergave] = useState({ weergave: "overzicht", filter: "" });
   const [openId, zetOpenId] = useState(null);
-  const ophalen = useOphalen(zetVoortgang);
+  const [fairy, zetFairy] = useState(() => new Set());
+  // Volgorde: browser → database → Soopy, zodat verse skills niet door oudere opgeslagen waarden worden overschreven
+  const sync = useSync({ geladen, voortgang, zetVoortgang, fairy, zetFairy });
+  const ophalen = useOphalen(zetVoortgang, sync.klaar);
 
   // Voortgang en weergave pas in de browser ophalen (localStorage en de hash bestaan alleen daar).
   // Het automatisch ophalen komt later binnen (netwerk) en legt zich hier overheen.
@@ -39,12 +45,27 @@ export default function Gids({ data }) {
     } catch {
       // Geen opslag beschikbaar: dan begint de gids op 0 en vult het ophalen aan
     }
+    zetFairy(leesGevonden());
     const bijHash = () => zetWeergave(leesHash(data.sporen));
     bijHash();
     window.addEventListener("hashchange", bijHash);
     zetGeladen(true);
     return () => window.removeEventListener("hashchange", bijHash);
   }, [data]);
+
+  useEffect(() => {
+    if (geladen) bewaarGevonden(fairy);
+  }, [fairy, geladen]);
+
+  const zetEiland = useCallback((id, af) => {
+    zetFairy((oud) => {
+      const nieuw = new Set(oud);
+      if (af) nieuw.add(id);
+      else nieuw.delete(id);
+      return nieuw;
+    });
+  }, []);
+  const fairyAantal = fairyEilanden.filter((e) => fairy.has(e.id)).reduce((n, e) => n + e.aantal, 0);
 
   useEffect(() => {
     if (!geladen) return;
@@ -67,10 +88,12 @@ export default function Gids({ data }) {
 
   return (
     <div className="sb-gids" data-geladen={geladen ? "ja" : "nee"}>
-      <Voortgang voortgang={voortgang} wijzig={zetVoortgang} ophalen={ophalen} />
+      <Voortgang voortgang={voortgang} wijzig={zetVoortgang} ophalen={ophalen} sync={sync} />
 
       <div className="sb-paneel" key={`${weergave.weergave}/${weergave.filter}`}>
-        {weergave.weergave === "alles" ? (
+        {weergave.weergave === "fairy-souls" ? (
+          <FairySouls terug={() => ga("")} gevonden={fairy} zet={zetEiland} sync={sync} />
+        ) : weergave.weergave === "alles" ? (
           <>
             <button type="button" className="sb-terug" onClick={() => ga(weergave.filter && weergave.filter !== "accessoires" ? weergave.filter : "")}>
               ← {weergave.filter && weergave.filter !== "accessoires" ? "Terug" : "Overzicht"}
@@ -103,6 +126,7 @@ export default function Gids({ data }) {
             voortgang={voortgang}
             geladen={geladen}
             kiesSpoor={(id) => ga(id)}
+            fairy={{ aantal: fairyAantal, totaal: fairyTotaal, open: () => ga("fairy-souls") }}
             toonAlles={(id) => ga(id ? `alles/${id}` : "alles")}
           />
         )}

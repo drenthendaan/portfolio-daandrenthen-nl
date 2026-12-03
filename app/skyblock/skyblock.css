@@ -555,6 +555,92 @@ body:has(.sb),
   color: var(--inkt);
 }
 
+/* Opslagstatus (alleen bij een fout) */
+.sb .sb-opslag {
+  margin: 6px 0 0;
+  color: var(--nee);
+  font-size: 13px;
+}
+
+/* ---------- Fairy Souls: per eiland ---------- */
+
+.sb-fs-lijst {
+  margin-top: 20px;
+  border-top: 1px solid var(--lijn);
+}
+
+.sb-fs-eiland {
+  border-bottom: 1px solid var(--lijn);
+}
+
+.sb-fs-rij {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.sb-fs-rij label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.sb-fs-rij input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ok);
+}
+
+.sb-fs-naam {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sb-fs-eiland[data-klaar] .sb-fs-naam {
+  color: var(--zacht);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in oklab, var(--zacht) 50%, transparent);
+}
+
+.sb-fs-teller {
+  color: var(--zacht);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sb .sb-fs-toon {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--zacht);
+}
+
+.sb .sb-fs-locaties {
+  padding: 0 0 12px 30px;
+}
+
+.sb-fs-locaties li {
+  display: grid;
+  gap: 2px;
+  padding: 7px 0;
+  border-top: 1px solid var(--lijn);
+}
+
+.sb-fs-beschrijving {
+  font-size: 14px;
+}
+
+.sb-fs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--zacht);
+  font-size: 12px;
+}
+
 /* Equipment: vier kleine ladders naast elkaar */
 .sb .sb-equipment > h3 {
   padding-bottom: 8px;

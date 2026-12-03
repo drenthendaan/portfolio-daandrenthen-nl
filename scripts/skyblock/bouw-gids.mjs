@@ -27,6 +27,7 @@ import {
 } from "./gegevens.mjs";
 import { maakUitleg, wikiKopNaarBron, maakObtainmentNederlands, statTekst } from "./teksten.mjs";
 import { PROGRESSIE, NOTITIES, PETS as PET_OVERZICHT } from "./progressie.mjs";
+import { bouwFairySouls } from "./fairy-souls.mjs";
 
 const ARGS = new Set(process.argv.slice(2));
 const VERVERS = ARGS.has("--ververs");
@@ -1183,6 +1184,15 @@ const niveaus = {
 };
 writeFileSync(path.join(path.dirname(UITVOER), "niveaus.json"), JSON.stringify(niveaus));
 
+// Fairy Souls (eigen bestand; rapport volgt hieronder)
+const fairyRapport = [];
+await bouwFairySouls({
+  ververs: VERVERS,
+  neu: leesNeuConstant("fairy_souls"),
+  uitvoerMap: path.dirname(UITVOER),
+  rapport: (r) => fairyRapport.push(r),
+});
+
 // ---------------------------------------------------------------------------------------------
 // Rapport
 
@@ -1248,6 +1258,9 @@ for (const [slot, paginas] of Object.entries(OVERZICHTEN)) {
   }
   regel(`${slot}: ${missend.size ? [...missend].join(", ") : "niets gemist"}`);
 }
+
+kop("Fairy Souls");
+for (const r of fairyRapport) regel(r);
 
 if (fouten.length) {
   kop(`Fouten in progressie.mjs (${fouten.length})`);

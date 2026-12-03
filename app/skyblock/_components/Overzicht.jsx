@@ -6,7 +6,7 @@ import { SLOT_NAAM } from "./Ladder";
 import { relevanteLevels } from "./levels";
 
 /** Startpagina: per skill je level en de eerstvolgende upgrade. Eén regel per skill. */
-export default function Overzicht({ sporen, items, voortgang, geladen, kiesSpoor, toonAlles }) {
+export default function Overzicht({ sporen, items, voortgang, geladen, kiesSpoor, toonAlles, fairy }) {
   return (
     <div className="sb-overzicht">
       <ul className="sb-skills">
@@ -47,6 +47,17 @@ export default function Overzicht({ sporen, items, voortgang, geladen, kiesSpoor
               </li>
             );
           })}
+        <li>
+          <button type="button" className="sb-skill" onClick={fairy.open}>
+            <span className="sb-skill-kop">
+              <span className="sb-skill-naam">Fairy Souls</span>
+              <span className="sb-skill-level">{geladen ? `${fairy.aantal} / ${fairy.totaal}` : "…"}</span>
+            </span>
+                        <span className="sb-pijltje" aria-hidden="true">
+              →
+            </span>
+          </button>
+        </li>
       </ul>
       <p className="sb-meer-links">
         <button type="button" className="sb-tekstknop" onClick={() => toonAlles("accessoires")}>

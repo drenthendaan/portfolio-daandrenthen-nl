@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { KUUDRA, SKILLS, SLAYERS, legeVoortgang, romeins } from "@/lib/skyblock/regels.mjs";
 import { voegSamen } from "@/lib/skyblock/speler.mjs";
+import { Opslagstatus } from "./sync";
 
 // De gids is voor één speler; zijn levels worden bij het openen opgehaald
 export const SPELER = "biervantap";
@@ -20,7 +21,7 @@ const ONTBREEKT_TEKST = {
  * Haalt bij het openen de voortgang van SPELER op via /api/skyblock/speler en legt die over de
  * bestaande voortgang heen. Velden die de bron niet kent, blijven zoals je ze zelf invulde.
  */
-export function useOphalen(wijzig) {
+export function useOphalen(wijzig, start = true) {
   const [bezig, zetBezig] = useState(false);
   const [melding, zetMelding] = useState(null);
   const [profielen, zetProfielen] = useState([]);
@@ -59,8 +60,8 @@ export function useOphalen(wijzig) {
   );
 
   useEffect(() => {
-    haal();
-  }, [haal]);
+    if (start) haal();
+  }, [haal, start]);
 
   return { bezig, melding, profielen, profielId, haal, kiesProfiel: (id) => (zetProfielId(id), haal(id)) };
 }
@@ -100,7 +101,7 @@ function Keuze({ label, waarde, opties, wijzig }) {
   );
 }
 
-export default function Voortgang({ voortgang: v, wijzig, ophalen }) {
+export default function Voortgang({ voortgang: v, wijzig, ophalen, sync }) {
   const [open, zetOpen] = useState(false);
   const zet = (pad, waarde) =>
     wijzig((oud) => {
@@ -135,6 +136,7 @@ export default function Voortgang({ voortgang: v, wijzig, ophalen }) {
 
       {open ? (
         <div className="sb-profiel-paneel">
+          <Opslagstatus sync={sync} />
           {melding?.let || melding?.zelf ? <p className="sb-profiel-noot">{[melding.let, melding.zelf].filter(Boolean).join(" ")}</p> : null}
           {profielen.length > 1 ? (
             <label className="sb-veld sb-veld-profiel">
