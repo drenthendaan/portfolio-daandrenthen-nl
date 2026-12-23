@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { binderVan, BINDERS, EIGEN_VAKJES, leesMapcode, mapPositie } from "@/lib/pokemon/binders.mjs";
+import { binderVan, BINDERS, EIGEN_VAKJES, leesMapcode, mapPositie, paginaBereik } from "@/lib/pokemon/binders.mjs";
 import { itemPrijs } from "@/lib/pokemon/regels.mjs";
 import { SECTIE_THEMA, themasVoor } from "@/lib/pokemon/themas.mjs";
 import { PIKACHU } from "@/lib/pokemon/vast.mjs";
@@ -193,7 +193,9 @@ export default function Verzameling({ verzameling: beginVerzameling, secties = [
   const statusVan = (rid) => itemStatus[rid] || {};
 
   // Tabbladen: thema's met kaarten, eigen thema's, en bij Pikachu ook altijd ETB's en Overig
-  const metaVan = (t) => (t.pages ? pagesText(t.pages) : "");
+  // De pagina's volgen uit de mapcodes van de kaarten, zodat ze kloppen als kaarten verhuizen
+  const metaVan = (t) =>
+    t.pages ? pagesText(paginaBereik((rijenPerThema[t.id] ?? []).map((r) => r[8])) ?? t.pages) : "";
   const cats = [
     {
       id: "ALL",
